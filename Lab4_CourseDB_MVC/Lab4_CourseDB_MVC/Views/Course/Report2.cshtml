@@ -1,0 +1,60 @@
+﻿@using Service
+@{
+    ViewData["Title"] = "Báo Cáo Nhóm 2 (ADV04-06)";
+    var adv04 = ViewBag.Adv04 as List<Adv04Dto>;
+    var adv05 = ViewBag.Adv05 as List<DAO.Models.Course>;
+    var adv06 = ViewBag.Adv06 as List<DAO.Models.Course>;
+}
+
+<div class="container mt-4">
+    <h2 class="text-primary mb-4 text-center">BÁO CÁO KHÓA HỌC (PHẦN 2)</h2>
+
+    <h4>ADV04: Top 2 giảng viên có khóa học đông SV nhất</h4>
+    <table class="table table-bordered mb-4">
+        <thead class="table-info">
+            <tr><th>Tên Giảng Viên</th><th>Khóa học tiêu biểu (Đông SV nhất)</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var item in adv04)
+            {
+                <tr>
+                    <td><b>@item.TenGiangVien</b></td>
+                    <td>@item.TenKhoaHoc</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <h4>ADV05: Khóa học phân loại theo Cấp độ (Level)</h4>
+    <table class="table table-bordered mb-4">
+        <thead class="table-success">
+            <tr><th>Cấp Độ</th><th>Môn Học</th><th>Tên Khóa Học</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var item in adv05)
+            {
+                <tr>
+                    <td><span class="badge bg-secondary">@item.IdSubjectNavigation?.CapDo</span></td>
+                    <td>@item.IdSubjectNavigation?.TenMonHoc</td>
+                    <td>@item.TenKhoaHoc</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <h4>ADV06: Khóa học tên > 10 ký tự, Không bắt đầu bằng "Java"</h4>
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr><th>Tên Khóa Học</th><th>Số lượng SV</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var item in adv06)
+            {
+                <tr>
+                    <td>@item.TenKhoaHoc</td>
+                    <td>@item.SoLuongSinhVien</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

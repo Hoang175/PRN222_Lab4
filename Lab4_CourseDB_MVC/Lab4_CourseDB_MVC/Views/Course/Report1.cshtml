@@ -1,0 +1,66 @@
+﻿@using Service
+@{
+    ViewData["Title"] = "Báo Cáo Nhóm 1 (ADV01-03)";
+    var adv01 = ViewBag.Adv01 as List<DAO.Models.Course>;
+    var adv02 = ViewBag.Adv02 as List<Adv02Dto>; // Thay bằng namespace chuẩn của bạn
+    var adv03 = ViewBag.Adv03 as List<DAO.Models.Course>;
+}
+
+<div class="container mt-4">
+    <h2 class="text-primary mb-4 text-center">BÁO CÁO KHÓA HỌC (PHẦN 1)</h2>
+
+    <h4>ADV01: Khóa học cùng môn học có trùng số lượng SV</h4>
+    <table class="table table-bordered mb-4">
+        <thead class="table-dark">
+            <tr><th>Tên Khóa Học</th><th>Môn Học</th><th>Số lượng SV</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var item in adv01)
+            {
+                <tr>
+                    <td>@item.TenKhoaHoc</td>
+                    <td>@item.IdSubjectNavigation?.TenMonHoc</td>
+                    <td>@item.SoLuongSinhVien</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <h4>ADV02: Khóa học đông sinh viên nhất của từng Giảng viên</h4>
+    <table class="table table-bordered mb-4">
+        <thead class="table-success">
+            <tr><th>Tên Giảng Viên</th><th>Tên Khóa Học</th><th>Số lượng SV</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var item in adv02)
+            {
+                <tr>
+                    <td><b>@item.TenGiangVien</b></td>
+                    <td>@item.TenKhoaHoc</td>
+                    <td>@item.SoLuongSinhVien</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <h4>ADV03: Top 5 Khóa học đông SV nhất (Loại trừ "Web")</h4>
+    <table class="table table-bordered">
+        <thead class="table-warning">
+            <tr><th>Top</th><th>Tên Khóa Học</th><th>Số lượng SV</th></tr>
+        </thead>
+        <tbody>
+            @{
+                int count = 1;
+            }
+            @foreach (var item in adv03)
+            {
+                <tr>
+                    <td>@count</td>
+                    <td>@item.TenKhoaHoc</td>
+                    <td>@item.SoLuongSinhVien</td>
+                </tr>
+                count++;
+            }
+        </tbody>
+    </table>
+</div>

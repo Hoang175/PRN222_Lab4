@@ -1,0 +1,16 @@
+D:\Documments\Code C Shape\ASP tren lop\lab4\Lab4_CourseDB_MVC\Repository\bin\Debug\net8.0\Repository.deps.json
+D:\Documments\Code C Shape\ASP tren lop\lab4\Lab4_CourseDB_MVC\Repository\bin\Debug\net8.0\Repository.dll
+D:\Documments\Code C Shape\ASP tren lop\lab4\Lab4_CourseDB_MVC\Repository\bin\Debug\net8.0\Repository.pdb
+D:\Documments\Code C Shape\ASP tren lop\lab4\Lab4_CourseDB_MVC\Repository\bin\Debug\net8.0\DAO.dll
+D:\Documments\Code C Shape\ASP tren lop\lab4\Lab4_CourseDB_MVC\Repository\bin\Debug\net8.0\DAO.pdb
+D:\Documments\Code C Shape\ASP tren lop\lab4\Lab4_CourseDB_MVC\Repository\obj\Debug\net8.0\Repository.csproj.AssemblyReference.cache
+D:\Documments\Code C Shape\ASP tren lop\lab4\Lab4_CourseDB_MVC\Repository\obj\Debug\net8.0\Repository.GeneratedMSBuildEditorConfig.editorconfig
+D:\Documments\Code C Shape\ASP tren lop\lab4\Lab4_CourseDB_MVC\Repository\obj\Debug\net8.0\Repository.AssemblyInfoInputs.cache
+D:\Documments\Code C Shape\ASP tren lop\lab4\Lab4_CourseDB_MVC\Repository\obj\Debug\net8.0\Repository.AssemblyInfo.cs
+D:\Documments\Code C Shape\ASP tren lop\lab4\Lab4_CourseDB_MVC\Repository\obj\Debug\net8.0\Repository.csproj.CoreCompileInputs.cache
+D:\Documments\Code C Shape\ASP tren lop\lab4\Lab4_CourseDB_MVC\Repository\obj\Debug\net8.0\Repository.sourcelink.json
+D:\Documments\Code C Shape\ASP tren lop\lab4\Lab4_CourseDB_MVC\Repository\obj\Debug\net8.0\Repository.csproj.Up2Date
+D:\Documments\Code C Shape\ASP tren lop\lab4\Lab4_CourseDB_MVC\Repository\obj\Debug\net8.0\Repository.dll
+D:\Documments\Code C Shape\ASP tren lop\lab4\Lab4_CourseDB_MVC\Repository\obj\Debug\net8.0\refint\Repository.dll
+D:\Documments\Code C Shape\ASP tren lop\lab4\Lab4_CourseDB_MVC\Repository\obj\Debug\net8.0\Repository.pdb
+D:\Documments\Code C Shape\ASP tren lop\lab4\Lab4_CourseDB_MVC\Repository\obj\Debug\net8.0\ref\Repository.dll

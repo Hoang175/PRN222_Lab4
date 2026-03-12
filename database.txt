@@ -1,0 +1,119 @@
+CREATE DATABASE Lab4_CourseDB;
+GO
+USE Lab4_CourseDB;
+GO
+
+-- 1. Tạo bảng Instructor (Giảng viên)
+CREATE TABLE Instructor (
+    IdInstructor INT IDENTITY(1,1) PRIMARY KEY,
+    TenGiangVien NVARCHAR(100),
+    Email VARCHAR(100),
+    SoDienThoai VARCHAR(20),
+    ChuyenMon NVARCHAR(100),
+    NamKinhNghiem INT
+);
+
+-- 2. Tạo bảng Subject (Môn học)
+CREATE TABLE Subject (
+    IdSubject INT IDENTITY(1,1) PRIMARY KEY,
+    TenMonHoc NVARCHAR(100),
+    MoTa NVARCHAR(MAX),
+    CapDo NVARCHAR(50), -- Beginner / Intermediate / Advanced
+    IdInstructor INT FOREIGN KEY REFERENCES Instructor(IdInstructor)
+);
+
+-- 3. Tạo bảng Course (Khóa học)
+CREATE TABLE Course (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    TenKhoaHoc NVARCHAR(150),
+    HocPhi DECIMAL(18,2),
+    ThoiLuong INT,
+    SoLuongSinhVien INT,
+    IdSubject INT FOREIGN KEY REFERENCES Subject(IdSubject)
+);
+
+-- 4. Tạo bảng Student (Sinh viên)
+CREATE TABLE Student (
+    IdStudent INT IDENTITY(1,1) PRIMARY KEY,
+    TenSinhVien NVARCHAR(100),
+    Email VARCHAR(100),
+    NgaySinh DATE,
+    SoDienThoai VARCHAR(20)
+);
+
+-- 5. Tạo bảng Enrollment (Bảng trung gian theo hình ERD)
+CREATE TABLE Enrollment (
+    IdEnrollment INT IDENTITY(1,1) PRIMARY KEY,
+    StudentId INT FOREIGN KEY REFERENCES Student(IdStudent),
+    CourseId INT FOREIGN KEY REFERENCES Course(Id)
+);
+
+-- 6. Tạo bảng Schedule (Lịch học)
+CREATE TABLE Schedule (
+    IdSchedule INT IDENTITY(1,1) PRIMARY KEY,
+    NgayHoc DATE,
+    GioBatDau TIME,
+    GioKetThuc TIME,
+    IdCourse INT FOREIGN KEY REFERENCES Course(Id)
+);
+GO
+
+-- ==========================================
+-- INSERT DỮ LIỆU MẪU (Đúng yêu cầu số lượng)
+-- ==========================================
+
+-- 5 Giảng viên
+INSERT INTO Instructor (TenGiangVien, Email, SoDienThoai, ChuyenMon, NamKinhNghiem) VALUES
+('Nguyen Van A', 'a@gmail.com', '090123', 'Software Engineering', 10),
+('Tran Thi B', 'b@gmail.com', '090456', 'Data Science', 8),
+('Le Van C', 'c@gmail.com', '090789', 'Web Development', 5),
+('Pham Thi D', 'd@gmail.com', '090321', 'Mobile App', 12),
+('Hoang Van E', 'e@gmail.com', '090654', 'AI & Machine Learning', 7);
+
+-- 8 Môn học (Phân bổ cho 5 Giảng viên)
+INSERT INTO Subject (TenMonHoc, MoTa, CapDo, IdInstructor) VALUES
+('Programming Fundamentals', 'Basic concepts', 'Beginner', 1),
+('Advanced Algorithms', 'Complex algos', 'Advanced', 1),
+('Data Analytics', 'Pandas & Numpy', 'Intermediate', 2),
+('Web Frontend Basics', 'HTML, CSS, JS', 'Beginner', 3),
+('Backend with Node', 'NodeJS, Express', 'Intermediate', 3),
+('Android Dev', 'Kotlin basics', 'Beginner', 4),
+('Java Enterprise', 'Spring Boot', 'Advanced', 4),
+('Deep Learning', 'Neural Nets', 'Advanced', 5);
+
+-- 10 Khóa học (Có chữ "Web", "Java", độ dài tên, và số lượng sinh viên > 20 để test ADV)
+INSERT INTO Course (TenKhoaHoc, HocPhi, ThoiLuong, SoLuongSinhVien, IdSubject) VALUES
+('C# For Beginners', 1500000, 40, 25, 1),
+('Data Science Pro', 3000000, 60, 25, 3), -- Trùng SoLuongSinhVien với C# để test ADV01
+('Web Design 101', 1200000, 30, 15, 4),    -- Bắt đầu bằng Web (ADV03)
+('Web Fullstack', 5000000, 120, 50, 5),    -- Bắt đầu bằng Web (ADV03)
+('Java Basic to Adv', 2500000, 80, 40, 7), -- Bắt đầu bằng Java (ADV06)
+('Java Spring Master', 3500000, 90, 30, 7),-- Bắt đầu bằng Java
+('Android Kotlin', 2000000, 50, 18, 6),
+('Machine Learning A-Z', 4000000, 100, 60, 8), -- Sinh viên đông nhất của GV E
+('AI Foundation', 1800000, 45, 20, 8),
+('Advanced C# Algo', 2200000, 60, 28, 2);
+
+-- 40 Sinh viên
+DECLARE @i INT = 1;
+WHILE @i <= 40
+BEGIN
+    INSERT INTO Student (TenSinhVien, Email, NgaySinh, SoDienThoai) 
+    VALUES ('Student ' + CAST(@i AS VARCHAR), 'sv' + CAST(@i AS VARCHAR) + '@uni.edu', '2002-01-01', '0999000' + CAST(@i AS VARCHAR));
+    SET @i = @i + 1;
+END;
+
+-- 30 Lịch học
+DECLARE @j INT = 1;
+WHILE @j <= 30
+BEGIN
+    INSERT INTO Schedule (NgayHoc, GioBatDau, GioKetThuc, IdCourse)
+    VALUES (DATEADD(day, @j, '2026-04-01'), '08:00', '10:00', (@j % 10) + 1);
+    SET @j = @j + 1;
+END;
+GO
+
+
+
+INSERT INTO Course (TenKhoaHoc, HocPhi, ThoiLuong, SoLuongSinhVien, IdSubject) 
+VALUES ('Data Science Basic', 2500000, 45, 25, 3);

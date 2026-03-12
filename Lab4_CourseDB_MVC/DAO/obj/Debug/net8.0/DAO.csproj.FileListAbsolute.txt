@@ -1,0 +1,15 @@
+D:\Documments\Code C Shape\ASP tren lop\lab4\Lab4_CourseDB_MVC\DAO\bin\Debug\net8.0\DAO.deps.json
+D:\Documments\Code C Shape\ASP tren lop\lab4\Lab4_CourseDB_MVC\DAO\bin\Debug\net8.0\DAO.runtimeconfig.json
+D:\Documments\Code C Shape\ASP tren lop\lab4\Lab4_CourseDB_MVC\DAO\bin\Debug\net8.0\DAO.dll
+D:\Documments\Code C Shape\ASP tren lop\lab4\Lab4_CourseDB_MVC\DAO\bin\Debug\net8.0\DAO.pdb
+D:\Documments\Code C Shape\ASP tren lop\lab4\Lab4_CourseDB_MVC\DAO\obj\Debug\net8.0\DAO.csproj.AssemblyReference.cache
+D:\Documments\Code C Shape\ASP tren lop\lab4\Lab4_CourseDB_MVC\DAO\obj\Debug\net8.0\DAO.GeneratedMSBuildEditorConfig.editorconfig
+D:\Documments\Code C Shape\ASP tren lop\lab4\Lab4_CourseDB_MVC\DAO\obj\Debug\net8.0\DAO.AssemblyInfoInputs.cache
+D:\Documments\Code C Shape\ASP tren lop\lab4\Lab4_CourseDB_MVC\DAO\obj\Debug\net8.0\DAO.AssemblyInfo.cs
+D:\Documments\Code C Shape\ASP tren lop\lab4\Lab4_CourseDB_MVC\DAO\obj\Debug\net8.0\DAO.csproj.CoreCompileInputs.cache
+D:\Documments\Code C Shape\ASP tren lop\lab4\Lab4_CourseDB_MVC\DAO\obj\Debug\net8.0\DAO.sourcelink.json
+D:\Documments\Code C Shape\ASP tren lop\lab4\Lab4_CourseDB_MVC\DAO\obj\Debug\net8.0\DAO.dll
+D:\Documments\Code C Shape\ASP tren lop\lab4\Lab4_CourseDB_MVC\DAO\obj\Debug\net8.0\refint\DAO.dll
+D:\Documments\Code C Shape\ASP tren lop\lab4\Lab4_CourseDB_MVC\DAO\obj\Debug\net8.0\DAO.pdb
+D:\Documments\Code C Shape\ASP tren lop\lab4\Lab4_CourseDB_MVC\DAO\obj\Debug\net8.0\DAO.genruntimeconfig.cache
+D:\Documments\Code C Shape\ASP tren lop\lab4\Lab4_CourseDB_MVC\DAO\obj\Debug\net8.0\ref\DAO.dll
